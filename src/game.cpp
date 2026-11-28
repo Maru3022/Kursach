@@ -1,25 +1,70 @@
 #include "game.h"
-char other(char symbol) { return symbol == 'X' ? 'O' : 'X'; }
-void resetGame(Game& g) {
-    for (int r=0;r<3;r++) for(int c=0;c<3;c++) g.board[r][c]=' ';
-    g.turn='X'; g.result=' '; for(int i=0;i<3;i++) g.line[i]=-1;
+
+char other(char symbol) {
+    if (symbol == 'X') {
+        return 'O';
+    }
+    return 'X';
 }
-char evaluate(const char b[3][3], int* line) {
-    const int lines[8][3]={{0,1,2},{3,4,5},{6,7,8},{0,3,6},{1,4,7},{2,5,8},{0,4,8},{2,4,6}};
-    for(int i=0;i<8;i++) {
-        int a=lines[i][0], d=lines[i][1], e=lines[i][2];
-        char s=b[a/3][a%3];
-        if(s!=' ' && s==b[d/3][d%3] && s==b[e/3][e%3]) {
-            if(line) for(int j=0;j<3;j++) line[j]=lines[i][j];
-            return s;
+
+void resetGame(Game &game) {
+    for (int row = 0; row < 3; row++) {
+        for (int column = 0; column < 3; column++) {
+            game.board[row][column] = ' ';
         }
     }
-    for(int r=0;r<3;r++) for(int c=0;c<3;c++) if(b[r][c]==' ') return ' ';
+    game.turn = 'X';
+    game.result = ' ';
+    for (int index = 0; index < 3; index++) {
+        game.line[index] = -1;
+    }
+}
+
+char evaluate(const char board[3][3], int *winningLine) {
+    // Три строки, три столбца и две диагонали. Номер клетки = row * 3 + column.
+    const int lines[8][3] = {{0, 1, 2}, {3, 4, 5}, {6, 7, 8}, {0, 3, 6},
+                             {1, 4, 7}, {2, 5, 8}, {0, 4, 8}, {2, 4, 6}};
+    for (int index = 0; index < 8; index++) {
+        int first = lines[index][0];
+        int second = lines[index][1];
+        int third = lines[index][2];
+        char symbol = board[first / 3][first % 3];
+        if (symbol == ' ') {
+            continue;
+        }
+        if (symbol == board[second / 3][second % 3] && symbol == board[third / 3][third % 3]) {
+            if (winningLine != nullptr) {
+                for (int cell = 0; cell < 3; cell++) {
+                    winningLine[cell] = lines[index][cell];
+                }
+            }
+            return symbol;
+        }
+    }
+    for (int row = 0; row < 3; row++) {
+        for (int column = 0; column < 3; column++) {
+            if (board[row][column] == ' ') {
+                return ' ';
+            }
+        }
+    }
     return 'D';
 }
-bool play(Game& g,int r,int c) {
-    if(g.result!=' ' || r<0 || r>2 || c<0 || c>2 || g.board[r][c]!=' ') return false;
-    g.board[r][c]=g.turn; g.result=evaluate(g.board,g.line);
-    if(g.result==' ') g.turn=other(g.turn);
+
+bool play(Game &game, int row, int column) {
+    if (game.result != ' ') {
+        return false;
+    }
+    if (row < 0 || row >= 3 || column < 0 || column >= 3) {
+        return false;
+    }
+    if (game.board[row][column] != ' ') {
+        return false;
+    }
+    game.board[row][column] = game.turn;
+    game.result = evaluate(game.board, game.line);
+    if (game.result == ' ') {
+        game.turn = other(game.turn);
+    }
     return true;
 }

@@ -1,15 +1,34 @@
 #include "statistics.h"
 #include <fstream>
 #include <cstdio>
-bool loadStatistics(const std::string& path,Statistics& s) {
-    s=Statistics{}; Statistics value; std::ifstream in(path); std::string signature, extra;
-    if(!(in>>signature>>value.games>>value.wins>>value.losses>>value.draws>>value.tournaments>>value.tournamentWins>>value.tournamentLosses) || signature!="TTT1" || (in>>extra)) return false;
-    if(value.games<0 || value.wins<0 || value.losses<0 || value.draws<0 || value.tournaments<0 || value.tournamentWins<0 || value.tournamentLosses<0) return false;
-    if((long long)value.wins+value.losses+value.draws>value.games || (long long)value.tournamentWins+value.tournamentLosses>value.tournaments) return false;
-    s=value; return true;
+bool loadStatistics(const std::string &path, Statistics &statistics) {
+    statistics = Statistics{};
+    Statistics loaded;
+    std::ifstream in(path);
+    std::string signature, extra;
+    if (!(in >> signature >> loaded.games >> loaded.wins >> loaded.losses >> loaded.draws >>
+          loaded.tournaments >> loaded.tournamentWins >> loaded.tournamentLosses) ||
+        signature != "TTT1" || (in >> extra)) {
+        return false;
+    }
+    if (loaded.games < 0 || loaded.wins < 0 || loaded.losses < 0 || loaded.draws < 0 ||
+        loaded.tournaments < 0 || loaded.tournamentWins < 0 || loaded.tournamentLosses < 0) {
+        return false;
+    }
+    if (static_cast<long long>(loaded.wins) + loaded.losses + loaded.draws > loaded.games ||
+        static_cast<long long>(loaded.tournamentWins) + loaded.tournamentLosses >
+            loaded.tournaments) {
+        return false;
+    }
+    statistics = loaded;
+    return true;
 }
-bool saveStatistics(const std::string& path,const Statistics& s) {
-    std::ofstream out(path,std::ios::trunc);
-    out<<"TTT1\n"<<s.games<<' '<<s.wins<<' '<<s.losses<<' '<<s.draws<<' '<<s.tournaments<<' '<<s.tournamentWins<<' '<<s.tournamentLosses<<'\n';
-    out.close(); return bool(out);
+bool saveStatistics(const std::string &path, const Statistics &statistics) {
+    std::ofstream out(path, std::ios::trunc);
+    out << "TTT1\n"
+        << statistics.games << ' ' << statistics.wins << ' ' << statistics.losses << ' '
+        << statistics.draws << ' ' << statistics.tournaments << ' ' << statistics.tournamentWins
+        << ' ' << statistics.tournamentLosses << '\n';
+    out.close();
+    return bool(out);
 }
