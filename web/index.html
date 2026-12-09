@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Крестики-нолики</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div><span class="eyebrow">КЛАССИЧЕСКАЯ ИГРА</span><h1>Крестики-нолики</h1><p>Проверь свою стратегию</p></div>
+      <div class="mark">✕ <i>○</i></div>
+    </header>
+    <section class="panel settings">
+      <div class="setting"><label for="mode">Режим игры</label><select id="mode"><option value="computer">Против компьютера</option><option value="human">Два игрока</option></select></div>
+      <div class="setting" id="difficulty-wrap"><label for="difficulty">Сложность</label><select id="difficulty"><option value="0">Лёгкая</option><option value="1" selected>Средняя</option><option value="2">Сложная</option></select></div>
+      <button id="new-game" class="secondary">Новая игра</button>
+    </section>
+    <section class="panel game">
+      <div class="game-heading"><span class="eyebrow">ТЕКУЩАЯ ПАРТИЯ</span><strong id="message">Загрузка игры…</strong></div>
+      <div class="board" id="board">
+        <button class="cell" data-cell="0"></button><button class="cell" data-cell="1"></button><button class="cell" data-cell="2"></button>
+        <button class="cell" data-cell="3"></button><button class="cell" data-cell="4"></button><button class="cell" data-cell="5"></button>
+        <button class="cell" data-cell="6"></button><button class="cell" data-cell="7"></button><button class="cell" data-cell="8"></button>
+      </div>
+      <div class="legend"><span><b class="x">✕</b> Игрок 1</span><span><b class="o">○</b> Игрок 2 / компьютер</span></div>
+    </section>
+    <section class="panel stats">
+      <div class="stats-title"><div><span class="eyebrow">ВАШ ПРОГРЕСС</span><h2>Статистика</h2></div><span class="saved">Сохраняется автоматически</span></div>
+      <div class="stats-grid">
+        <div><strong id="games">0</strong><span>Игр</span></div><div><strong id="wins">0</strong><span>Побед X</span></div>
+        <div><strong id="draws">0</strong><span>Ничьих</span></div><div><strong id="losses">0</strong><span>Поражений</span></div>
+      </div>
+    </section>
+    <footer>Лёгкая — случайный ход · Средняя — тактика · Сложная — алгоритм Minimax</footer>
+  </main>
+</body>
+</html>

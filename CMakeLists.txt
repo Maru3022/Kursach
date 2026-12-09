@@ -1,38 +1,38 @@
-cmake_minimum_required(VERSION 3.20)
-project(TicTacToe LANGUAGES C CXX)
+cmake_minimum_required(VERSION 3.21)
+project(TicTacToe LANGUAGES CXX)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-if(MSVC)
-  # Keep the release folder portable: do not require a separately installed VC runtime.
-  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-endif()
-option(BUILD_GAME "Build the raylib graphical application" ON)
-add_library(game_logic src/game.cpp src/computer.cpp src/series.cpp src/tournament.cpp src/tournament_storage.cpp src/statistics.cpp)
-target_include_directories(game_logic PUBLIC src)
-enable_testing()
-add_executable(game_tests tests/game_tests.cpp)
-target_link_libraries(game_tests PRIVATE game_logic)
-add_test(NAME game_logic_tests COMMAND game_tests)
-if(BUILD_GAME)
-  include(FetchContent)
-  set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-  set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
-  FetchContent_Declare(raylib GIT_REPOSITORY https://github.com/raysan5/raylib.git GIT_TAG 5.5 GIT_SHALLOW TRUE)
-  FetchContent_MakeAvailable(raylib)
-  add_executable(TicTacToe src/main.cpp src/interface.cpp src/setup_screens.cpp src/game_screen.cpp src/ui.cpp)
-  set_target_properties(TicTacToe PROPERTIES OUTPUT_NAME "TicTacToe")
-  target_link_libraries(TicTacToe PRIVATE game_logic raylib)
-  if(MSVC)
-    target_compile_options(TicTacToe PRIVATE /utf-8)
-    target_compile_options(game_logic PRIVATE /utf-8)
-    target_link_options(TicTacToe PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup)
-  endif()
-  if(MINGW)
-    target_link_options(TicTacToe PRIVATE -static -static-libgcc -static-libstdc++)
-  endif()
-  add_custom_command(TARGET TicTacToe POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets" "$<TARGET_FILE_DIR:TicTacToe>/assets")
-  install(TARGETS TicTacToe RUNTIME DESTINATION .)
-  install(DIRECTORY assets DESTINATION .)
-  install(FILES README.txt DESTINATION .)
-endif()
+set(CMAKE_AUTOMOC ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Widgets WebEngineWidgets WebChannel)
+
+add_executable(TicTacToe
+    src/main.cpp
+    src/game_controller.cpp
+    src/game_controller.h
+    src/game.cpp
+    src/computer.cpp
+    src/series.cpp
+    src/tournament.cpp
+    src/tournament_storage.cpp
+    src/statistics.cpp
+)
+
+target_include_directories(TicTacToe PRIVATE src)
+target_link_libraries(TicTacToe PRIVATE
+    Qt6::Widgets
+    Qt6::WebEngineWidgets
+    Qt6::WebChannel
+)
+
+add_custom_command(TARGET TicTacToe POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    "${CMAKE_CURRENT_SOURCE_DIR}/web"
+    "$<TARGET_FILE_DIR:TicTacToe>/web"
+)
+
+install(TARGETS TicTacToe RUNTIME DESTINATION .)
+install(DIRECTORY web DESTINATION .)
+install(FILES README.txt DESTINATION .)
