@@ -3,6 +3,8 @@
 
 #include <cstdlib>
 
+using namespace std;
+
 Move getRandomMove(char board[3][3]) {
     Move freeCells[9];
     int count = 0;
@@ -17,7 +19,7 @@ Move getRandomMove(char board[3][3]) {
     if (count == 0) {
         return Move{};
     }
-    int index = std::rand() % count;
+    int index = rand() % count;
     return freeCells[index];
 }
 
@@ -88,7 +90,7 @@ static Move randomFrom(char board[3][3], const int cells[][2], int size) {
     if (count == 0) {
         return Move{};
     }
-    return available[std::rand() % count];
+    return available[rand() % count];
 }
 
 Move getMediumMove(char board[3][3], char computer, char human) {

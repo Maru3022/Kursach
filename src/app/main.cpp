@@ -10,11 +10,13 @@
 #include <cstdlib>
 #include <ctime>
 
+using namespace std;
+
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
     QApplication::setApplicationName("TicTacToe");
     QApplication::setOrganizationName("Kursach");
-    std::srand(static_cast<unsigned int>(std::time(nullptr)));
+    srand(static_cast<unsigned int>(time(nullptr)));
 
     const QString webFolder = QCoreApplication::applicationDirPath() + "/web";
     const QString pagePath = webFolder + "/index.html";

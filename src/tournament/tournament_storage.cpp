@@ -2,15 +2,17 @@
 #include <fstream>
 #include <iomanip>
 
-bool saveChampionship(const std::string &path, const Championship &championship) {
-    std::ofstream out(path, std::ios::trunc);
+using namespace std;
+
+bool saveChampionship(const string &path, const Championship &championship) {
+    ofstream out(path, ios::trunc);
     if (!out) {
         return false;
     }
     out << "TTTCH2 " << championship.target << ' ' << championship.currentMatch << ' '
         << championship.champion << ' ' << championship.started << '\n';
     for (const Participant &participant : championship.players) {
-        out << static_cast<int>(participant.type) << ' ' << std::quoted(participant.name) << '\n';
+        out << static_cast<int>(participant.type) << ' ' << quoted(participant.name) << '\n';
     }
     for (const BracketMatch &match : championship.matches) {
         out << match.player[0] << ' ' << match.player[1] << ' ' << match.available << ' '
@@ -22,9 +24,9 @@ bool saveChampionship(const std::string &path, const Championship &championship)
     return bool(out);
 }
 
-bool loadChampionship(const std::string &path, Championship &championship) {
-    std::ifstream in(path);
-    std::string signature;
+bool loadChampionship(const string &path, Championship &championship) {
+    ifstream in(path);
+    string signature;
     Championship loaded;
     if (!(in >> signature >> loaded.target >> loaded.currentMatch >> loaded.champion >>
           loaded.started) ||
@@ -33,7 +35,7 @@ bool loadChampionship(const std::string &path, Championship &championship) {
     }
     for (Participant &participant : loaded.players) {
         int type;
-        if (!(in >> type >> std::quoted(participant.name)) || type < 0 || type > 3) {
+        if (!(in >> type >> quoted(participant.name)) || type < 0 || type > 3) {
             return false;
         }
         participant.type = static_cast<PlayerType>(type);

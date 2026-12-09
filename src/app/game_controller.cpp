@@ -5,6 +5,8 @@
 #include <QStandardPaths>
 #include <cstdlib>
 
+using namespace std;
+
 GameController::GameController(QObject *parent) : QObject(parent) {
     const QString folder = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     QDir().mkpath(folder);

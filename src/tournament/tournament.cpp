@@ -1,6 +1,8 @@
 #include "tournament.h"
 
-void createChampionship(Championship &championship, const std::array<Participant, 8> &players,
+using namespace std;
+
+void createChampionship(Championship &championship, const array<Participant, 8> &players,
                         int target) {
     championship = Championship{};
     championship.players = players;

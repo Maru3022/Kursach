@@ -1,5 +1,7 @@
 #include "series.h"
 
+using namespace std;
+
 void resetSeries(MatchSeries &series, int target) {
     series = MatchSeries{};
     if (target == 3 || target == 5 || target == 7) {

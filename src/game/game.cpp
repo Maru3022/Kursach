@@ -1,5 +1,7 @@
 #include "game.h"
 
+using namespace std;
+
 char other(char symbol) {
     if (symbol == 'X') {
         return 'O';

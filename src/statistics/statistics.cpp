@@ -1,11 +1,13 @@
 #include "statistics.h"
 #include <fstream>
 #include <cstdio>
-bool loadStatistics(const std::string &path, Statistics &statistics) {
+
+using namespace std;
+bool loadStatistics(const string &path, Statistics &statistics) {
     statistics = Statistics{};
     Statistics loaded;
-    std::ifstream in(path);
-    std::string signature, extra;
+    ifstream in(path);
+    string signature, extra;
     if (!(in >> signature >> loaded.games >> loaded.wins >> loaded.losses >> loaded.draws >>
           loaded.tournaments >> loaded.tournamentWins >> loaded.tournamentLosses) ||
         signature != "TTT1" || (in >> extra)) {
@@ -23,8 +25,8 @@ bool loadStatistics(const std::string &path, Statistics &statistics) {
     statistics = loaded;
     return true;
 }
-bool saveStatistics(const std::string &path, const Statistics &statistics) {
-    std::ofstream out(path, std::ios::trunc);
+bool saveStatistics(const string &path, const Statistics &statistics) {
+    ofstream out(path, ios::trunc);
     out << "TTT1\n"
         << statistics.games << ' ' << statistics.wins << ' ' << statistics.losses << ' '
         << statistics.draws << ' ' << statistics.tournaments << ' ' << statistics.tournamentWins
