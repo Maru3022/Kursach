@@ -18,6 +18,14 @@ add_library(game_logic
 )
 target_include_directories(game_logic PUBLIC src)
 
+# Проверки игровой логики собираются отдельно и не требуют запуска окна.
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(game_tests tests/game_tests.cpp)
+    target_link_libraries(game_tests PRIVATE game_logic)
+    add_test(NAME game_logic_tests COMMAND game_tests)
+endif()
+
 qt_add_executable(TicTacToe
     src/main.cpp
     src/game_controller.h
