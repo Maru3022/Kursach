@@ -14,8 +14,8 @@ add_executable(TicTacToe
     src/app/game_controller.h
     src/game/game.cpp
     src/game/game.h
-    src/ai/computer.cpp
-    src/ai/computer.h
+    src/computer/computer.cpp
+    src/computer/computer.h
     src/statistics/statistics.cpp
     src/statistics/statistics.h
     src/tournament/series.cpp
@@ -29,7 +29,7 @@ add_executable(TicTacToe
 target_include_directories(TicTacToe PRIVATE
     src/app
     src/game
-    src/ai
+    src/computer
     src/statistics
     src/tournament
 )
