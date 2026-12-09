@@ -1,17 +1,28 @@
 #pragma once
 
+// Данные серии игр между двумя участниками.
 // Серия заканчивается, когда один участник набрал target побед.
 struct MatchSeries {
-    int target = 1;
-    int wins[2] = {0, 0};
-    int draws = 0;
-    int games = 0;
-    int xPlayer = 0; // Индекс участника, который сейчас играет крестиками.
-    bool roundRecorded = false;
-    bool finished = false;
+    int target = 1;                 // Сколько побед нужно для выигрыша серии.
+    int wins[2] = {0, 0};           // Победы участников с индексами 0 и 1.
+    int draws = 0;                  // Количество ничьих.
+    int games = 0;                  // Сколько партий сыграно.
+    int xPlayer = 0;                // Кто играет X в текущей партии: индекс 0 или 1.
+    bool roundRecorded = false;    // Результат текущей партии уже учтён.
+    bool finished = false;         // Один из участников достиг нужного числа побед.
 };
 
+// Сбрасывает серию. Допустимые значения target: 1, 3, 5 или 7.
+// Если передано другое значение, используется 1.
 void resetSeries(MatchSeries &series, int target);
+
+// Один раз учитывает результат партии: X, O или D.
+// Возвращает false, если результат неверен или эта партия уже была учтена.
 bool recordGame(MatchSeries &series, char result);
+
+// Подготавливает следующую партию и меняет участника, играющего X.
+// Нельзя вызвать до учёта результата или после завершения серии.
 bool prepareNextGame(MatchSeries &series);
+
+// Возвращает индекс победителя серии (0/1), либо -1, если серия не завершена.
 int seriesWinner(const MatchSeries &series);
