@@ -1,10 +1,12 @@
 #include "game_controller.h"
 #include <QApplication>
-#include <QDir>
+#include <QCoreApplication>
+#include <QFile>
+#include <QMessageBox>
 #include <QMainWindow>
+#include <QUrl>
 #include <QWebChannel>
 #include <QWebEngineView>
-#include <QMessageBox>
 #include <cstdlib>
 #include <ctime>
 
