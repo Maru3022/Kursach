@@ -1,10 +1,20 @@
-#include "interface.h"
+#include "game_controller.h"
+#include <QGuiApplication>
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
 #include <cstdlib>
 #include <ctime>
 
-int main() {
-    // Один раз задаём начальное значение генератора случайных ходов.
-    std::srand(static_cast<unsigned>(std::time(nullptr)));
-    Application application;
-    return application.run();
+int main(int argc, char *argv[]) {
+    QGuiApplication app(argc, argv);
+    QGuiApplication::setApplicationName("TicTacToe");
+    QGuiApplication::setOrganizationName("Kursach");
+    std::srand(static_cast<unsigned int>(std::time(nullptr)));
+
+    GameController game;
+    QQmlApplicationEngine engine;
+    engine.rootContext()->setContextProperty("game", &game);
+    engine.loadFromModule("TicTacToe", "Main");
+    if (engine.rootObjects().isEmpty()) return -1;
+    return app.exec();
 }
