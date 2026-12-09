@@ -9,18 +9,31 @@ set(CMAKE_AUTOMOC ON)
 find_package(Qt6 REQUIRED COMPONENTS Widgets WebEngineWidgets WebChannel)
 
 add_executable(TicTacToe
-    src/main.cpp
-    src/game_controller.cpp
-    src/game_controller.h
-    src/game.cpp
-    src/computer.cpp
-    src/series.cpp
-    src/tournament.cpp
-    src/tournament_storage.cpp
-    src/statistics.cpp
+    src/app/main.cpp
+    src/app/game_controller.cpp
+    src/app/game_controller.h
+    src/game/game.cpp
+    src/game/game.h
+    src/ai/computer.cpp
+    src/ai/computer.h
+    src/statistics/statistics.cpp
+    src/statistics/statistics.h
+    src/tournament/series.cpp
+    src/tournament/series.h
+    src/tournament/tournament.cpp
+    src/tournament/tournament.h
+    src/tournament/tournament_storage.cpp
 )
 
-target_include_directories(TicTacToe PRIVATE src)
+# Заголовки разложены по тематическим папкам; добавляем их в пути поиска.
+target_include_directories(TicTacToe PRIVATE
+    src/app
+    src/game
+    src/ai
+    src/statistics
+    src/tournament
+)
+
 target_link_libraries(TicTacToe PRIVATE
     Qt6::Widgets
     Qt6::WebEngineWidgets
