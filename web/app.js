@@ -402,14 +402,25 @@ function renderMatch(match, state) {
     match.available ? (match.active ? "Матч проводится" : "Матч доступен") : "Ожидает участников";
   card.append(status);
 
-  if (!match.completed && match.available && !match.active && state.currentMatch < 0) {
-    const start = document.createElement("button");
-    start.className = "match-action";
-    start.type = "button";
-    start.textContent = "Начать матч";
-    start.addEventListener("click", () => game.startTournamentMatch(match.index));
-    card.append(start);
+  const action = document.createElement("button");
+  action.className = "match-action";
+  action.type = "button";
+
+  if (match.active) {
+    action.textContent = "Матч проводится";
+    action.disabled = true;
+  } else if (match.completed) {
+    action.textContent = "Матч завершён";
+    action.disabled = true;
+  } else if (match.available && state.currentMatch < 0) {
+    action.textContent = "Начать матч";
+    action.addEventListener("click", () => game.startTournamentMatch(match.index));
+  } else {
+    action.textContent = "Ожидание участников";
+    action.disabled = true;
   }
+
+  card.append(action);
   return card;
 }
 
