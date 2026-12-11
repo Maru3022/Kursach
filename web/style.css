@@ -132,3 +132,18 @@ footer{text-align:center;color:#657894;font-size:11px;padding:8px}
 /* Keep every board cell and bracket card at the same geometry in every state. */
 .board>.cell{flex:0 0 auto;}
 .match-action.placeholder{visibility:hidden;pointer-events:none;}
+
+/* The board needs a definite square size so CSS Grid can divide all three rows equally. */
+.board{
+  --board-max-size:420px;
+  width:min(var(--board-max-size),calc(100vw - 88px));
+  height:min(var(--board-max-size),calc(100vw - 88px));
+}
+.tournament-game .board{--board-max-size:360px;}
+.board>.cell{aspect-ratio:auto;}
+@media(max-width:620px){
+  .board{
+    width:min(var(--board-max-size),calc(100vw - 58px));
+    height:min(var(--board-max-size),calc(100vw - 58px));
+  }
+}
