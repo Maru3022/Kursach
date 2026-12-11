@@ -40,11 +40,16 @@ target_link_libraries(TicTacToe PRIVATE
     Qt6::WebChannel
 )
 
-add_custom_command(TARGET TicTacToe POST_BUILD
+# Keep the HTML/CSS/JS files next to the executable in sync on every build.
+# A CSS-only change does not relink TicTacToe, so POST_BUILD on the executable
+# alone can leave a stale web/ directory in an existing build folder.
+add_custom_target(copy_web_assets
     COMMAND ${CMAKE_COMMAND} -E copy_directory
-    "${CMAKE_CURRENT_SOURCE_DIR}/web"
-    "$<TARGET_FILE_DIR:TicTacToe>/web"
+        "${CMAKE_CURRENT_SOURCE_DIR}/web"
+        "$<TARGET_FILE_DIR:TicTacToe>/web"
+    COMMENT "Copying web UI assets next to TicTacToe executable"
 )
+add_dependencies(TicTacToe copy_web_assets)
 
 install(TARGETS TicTacToe RUNTIME DESTINATION .)
 install(DIRECTORY web DESTINATION .)
