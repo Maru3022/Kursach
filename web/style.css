@@ -32,11 +32,45 @@ select:focus,input:focus{border-color:#5da8e9;box-shadow:0 0 0 3px #5da8e922}
 .game-heading>div{display:grid;gap:6px}
 .game-heading strong{font-size:18px}
 .turn-chip{display:inline-flex;align-items:center;justify-content:center;background:#20334b;border:1px solid #35516f;color:#b9d4f3;padding:8px 11px;border-radius:999px;font-size:11px;font-weight:700}
-.board{width:min(420px,100%);aspect-ratio:1;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cell{border:1px solid #344861;border-radius:15px;background:#1d2b40;color:var(--blue);font-size:clamp(45px,10vw,82px);font-weight:800;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;min-width:0}
-.cell:hover:not(:disabled){background:#273a55;border-color:#4c709a;transform:translateY(-1px)}
+.board{
+  width:min(420px,100%);
+  aspect-ratio:1;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  gap:10px;
+  align-items:stretch;
+}
+.cell{
+  appearance:none;
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  padding:0;
+  margin:0;
+  aspect-ratio:1;
+  line-height:1;
+  overflow:hidden;
+  border:1px solid #344861;
+  border-radius:15px;
+  background:#1d2b40;
+  color:var(--blue);
+  font-size:clamp(45px,10vw,82px);
+  font-weight:800;
+  cursor:pointer;
+  transform:none;
+  transition:background .15s,border-color .15s;
+}
+.cell:hover:not(:disabled){background:#273a55;border-color:#4c709a}
+.cell:active,.cell:hover:not(:disabled){transform:none}
+.cell:focus-visible{outline:2px solid #70bfff;outline-offset:-3px}
 .cell.o{color:var(--orange)}
-.cell:disabled{cursor:default}
+.cell:disabled{cursor:default;opacity:1}
+
 .legend{display:flex;justify-content:center;gap:25px;margin-top:18px;color:#9baac0;font-size:12px}
 .legend b{font-size:17px;margin-right:5px}
 .x{color:var(--blue)}
@@ -63,7 +97,17 @@ select:focus,input:focus{border-color:#5da8e9;box-shadow:0 0 0 3px #5da8e922}
 .match-list{display:flex;flex-direction:column;gap:12px}
 .semi-list{padding-top:38px;gap:66px}
 .final-list{padding-top:112px}
-.match-card{position:relative;background:#1a293d;border:1px solid #344a64;border-radius:13px;padding:12px;min-width:0}
+.match-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:166px;
+  background:#1a293d;
+  border:1px solid #344a64;
+  border-radius:13px;
+  padding:12px;
+  min-width:0;
+}
 .match-card.active{border-color:#459ee5;box-shadow:0 0 0 1px #459ee533}
 .match-card.completed{border-color:#376b58}
 .match-top{display:flex;justify-content:space-between;gap:8px;color:#7e94b0;font-size:10px;margin-bottom:9px}
@@ -73,7 +117,7 @@ select:focus,input:focus{border-color:#5da8e9;box-shadow:0 0 0 3px #5da8e922}
 .match-player span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .match-score{color:#d4e3f5;font-weight:800;white-space:nowrap}
 .match-status{margin-top:9px;font-size:10px;color:#8da3bd;min-height:13px}
-.match-action{margin-top:10px;width:100%;padding:9px;border:1px solid #3c6b94;background:#214b70;color:#dcefff;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer}
+.match-action{margin-top:auto;padding-top:10px;width:100%;min-height:36px;padding:9px;border:1px solid #3c6b94;background:#214b70;color:#dcefff;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer;flex:0 0 36px}
 .match-action:hover{background:#2a6595}
 .match-action:disabled{opacity:.5;cursor:not-allowed}
 .champion-banner{margin-top:18px;padding:16px;border-radius:13px;background:#18372f;border:1px solid #36795e;color:#c7f4dc;text-align:center;font-weight:800}
@@ -84,3 +128,7 @@ footer{text-align:center;color:#657894;font-size:11px;padding:8px}
 [hidden]{display:none!important}
 @media(max-width:820px){.bracket{grid-template-columns:1fr;gap:22px}.semi-list,.final-list{padding-top:0;gap:12px}.match-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.final-list{grid-template-columns:1fr}.bracket-round h3{margin-bottom:9px}}
 @media(max-width:620px){body{padding:20px 11px}.top h1{font-size:28px}.top p{max-width:285px;font-size:12px}.mark{font-size:31px}.panel{padding:16px}.settings{flex-wrap:wrap}.setting{min-width:42%}.settings .primary{width:100%}.game{padding:17px}.game-heading{align-items:flex-start;flex-direction:column}.game-heading strong{font-size:15px}.stats-grid{gap:7px}.stats-grid div{padding:12px 5px}.stats-grid strong{font-size:22px}.saved{display:none}.participant-grid{grid-template-columns:1fr}.participant-row{grid-template-columns:30px minmax(0,1fr) 140px;padding:7px}.participant-row input,.participant-row select{font-size:11px;padding:8px}.section-heading{align-items:flex-start;flex-direction:column}.target-setting{width:100%;flex-basis:auto}.setup-actions,.tournament-game-footer{align-items:stretch;flex-direction:column}.setup-actions .primary,.tournament-game-footer .primary{width:100%}.match-list{grid-template-columns:1fr}.tabs .tab{flex:1;padding:10px 6px;font-size:12px}.connection-row{font-size:10px}.local-note{display:none}}
+
+/* Keep every board cell and bracket card at the same geometry in every state. */
+.board>.cell{flex:0 0 auto;}
+.match-action.placeholder{visibility:hidden;pointer-events:none;}
