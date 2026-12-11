@@ -314,6 +314,12 @@ class BrowserGameController {
       winner: match.winner >= 0 ? this.tournament.players[match.winner].name : "",
       active: this.currentMatch === index
     }));
+    const activeMatch = this.currentMatch >= 0 ? this.tournament.matches[this.currentMatch] : null;
+    const xName = activeMatch
+      ? this.tournament.players[activeMatch.player[activeMatch.xPlayer]].name : "";
+    const oName = activeMatch
+      ? this.tournament.players[activeMatch.player[1 - activeMatch.xPlayer]].name : "";
+    const score = activeMatch ? activeMatch.wins[0] + " : " + activeMatch.wins[1] : "";
     let message = "Выбери доступный матч в сетке";
     if (this.currentMatch >= 0) {
       if (this.tournamentGame.result === "D") message = "Ничья в партии. Начни следующую партию.";
@@ -330,7 +336,7 @@ class BrowserGameController {
     this.tournamentChanged.emit({
       started: true, target: this.tournament.target, currentMatch: this.currentMatch,
       champion: this.tournament.champion >= 0 ? this.tournament.players[this.tournament.champion].name : "",
-      players, matches, cells: this.tournamentGame.cells.slice(), message,
+      xName, oName, score, players, matches, cells: this.tournamentGame.cells.slice(), message,
       finished: Boolean(this.tournamentGame.result), activeGame: this.currentMatch >= 0
     });
   }
@@ -396,14 +402,7 @@ function renderMatch(match, state) {
     match.available ? (match.active ? "Матч проводится" : "Матч доступен") : "Ожидает участников";
   card.append(status);
 
-  if (!match.completed && match.active && state.finished) {
-    const next = document.createElement("button");
-    next.className = "match-action";
-    next.type = "button";
-    next.textContent = "Следующая партия";
-    next.addEventListener("click", () => game.nextTournamentGame());
-    card.append(next);
-  } else if (!match.completed && match.available && !match.active && state.currentMatch < 0) {
+  if (!match.completed && match.available && !match.active && state.currentMatch < 0) {
     const start = document.createElement("button");
     start.className = "match-action";
     start.type = "button";
@@ -419,6 +418,7 @@ function showTournamentState(state) {
   const gamePanel = document.getElementById("tournament-game");
   bracketPanel.hidden = !state.started;
   gamePanel.hidden = !state.activeGame;
+  document.getElementById("next-tournament-game").hidden = !state.activeGame || !state.finished;
 
   if (!state.started) {
     document.getElementById("bracket-summary").textContent = "Турнир ещё не создан";
@@ -445,22 +445,19 @@ function showTournamentState(state) {
   if (state.activeGame) {
     setBoard(document.getElementById("tournament-board"), state.cells, state.finished);
     document.getElementById("tournament-message").textContent = state.message || "";
-    document.getElementById("tournament-score").textContent = state.message || "";
-    const match = state.matches[state.currentMatch];
+    document.getElementById("tournament-score").textContent = "Счёт: " + (state.score || "0 : 0");
     const players = document.getElementById("match-players");
     players.replaceChildren();
     const left = document.createElement("span");
-    left.innerHTML = "<strong>X</strong> — " + escapeHtml(match.player0);
+    const leftMark = document.createElement("strong");
+    leftMark.textContent = "X";
+    left.append(leftMark, document.createTextNode(" — " + (state.xName || "")));
     const right = document.createElement("span");
-    right.innerHTML = "<strong>O</strong> — " + escapeHtml(match.player1);
+    const rightMark = document.createElement("strong");
+    rightMark.textContent = "O";
+    right.append(rightMark, document.createTextNode(" — " + (state.oName || "")));
     players.append(left, right);
   }
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
 }
 
 function buildParticipantForm() {
@@ -546,6 +543,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("new-game").addEventListener("click", () => game && game.newGame());
   document.getElementById("mode").addEventListener("change", event => game && game.setMode(event.target.value));
   document.getElementById("difficulty").addEventListener("change", event => game && game.setDifficulty(Number(event.target.value)));
+
+  document.getElementById("next-tournament-game").addEventListener("click", () => {
+    if (game) game.nextTournamentGame();
+  });
 
   document.getElementById("create-tournament").addEventListener("click", () => {
     if (!game) return;
