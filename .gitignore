@@ -1,0 +1,29 @@
+# CMake / build outputs
+/build/
+/build-*/
+/cmake-build-*/
+/out/
+/package/
+/TicTacToe-Windows-x64.zip
+
+# Visual Studio / CLion
+.vs/
+.idea/
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+
+# Generated binaries and debug symbols
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.exp
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
