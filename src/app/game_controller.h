@@ -23,6 +23,7 @@ public:
     Q_INVOKABLE void startTournamentMatch(int matchIndex);
     Q_INVOKABLE void playTournamentCell(int index);
     Q_INVOKABLE void nextTournamentGame();
+    Q_INVOKABLE void requestTournamentState();
 
 signals:
     void stateChanged(const QJsonObject &state);
