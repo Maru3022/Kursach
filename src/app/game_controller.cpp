@@ -42,7 +42,17 @@ GameController::GameController(QObject *parent) : QObject(parent) {
     statisticsPath_ = folder + "/statistics.txt";
     tournamentPath_ = folder + "/tournament.txt";
     loadStatistics(statisticsPath_.toStdString(), statistics_);
-    loadChampionship(tournamentPath_.toStdString(), championship_);
+    if (loadChampionship(tournamentPath_.toStdString(), championship_) &&
+        championship_.currentMatch >= 0) {
+        const int active = championship_.currentMatch;
+        if (championship_.matches[active].series.roundRecorded &&
+            !championship_.matches[active].completed) {
+            nextBracketGame(championship_, active);
+            saveChampionship(tournamentPath_.toStdString(), championship_);
+        } else {
+            championship_.currentMatch = -1;
+        }
+    }
     resetGame(game_);
     resetGame(tournamentGame_);
 }
@@ -294,11 +304,26 @@ void GameController::emitTournamentState() {
     const QString champion = championship_.champion >= 0
         ? QString::fromStdString(championship_.players[championship_.champion].name) : QString();
 
+    QString xName;
+    QString oName;
+    QString score;
+    if (championship_.currentMatch >= 0) {
+        const BracketMatch &active = championship_.matches[championship_.currentMatch];
+        xName = QString::fromStdString(
+            championship_.players[active.player[active.series.xPlayer]].name);
+        oName = QString::fromStdString(
+            championship_.players[active.player[1 - active.series.xPlayer]].name);
+        score = QString("%1 : %2").arg(active.series.wins[0]).arg(active.series.wins[1]);
+    }
+
     emit tournamentChanged(QJsonObject{
         {"started", championship_.started},
         {"target", championship_.target},
         {"currentMatch", championship_.currentMatch},
         {"champion", champion},
+        {"xName", xName},
+        {"oName", oName},
+        {"score", score},
         {"players", players},
         {"matches", matches},
         {"cells", cells},
