@@ -48,7 +48,7 @@ bool loadChampionship(const string &path, Championship &championship) {
             return false;
         }
     }
-    if ((loaded.target != 1 && loaded.target != 3 && loaded.target != 5) ||
+    if ((loaded.target != 1 && loaded.target != 3 && loaded.target != 5 && loaded.target != 7) ||
         loaded.currentMatch < -1 || loaded.currentMatch > 6 || loaded.champion < -1 ||
         loaded.champion > 7) {
         return false;

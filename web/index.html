@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
   <title>Крестики-нолики</title>
   <link rel="stylesheet" href="style.css">
   <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
@@ -11,31 +12,153 @@
 <body>
   <main class="app">
     <header class="top">
-      <div><span class="eyebrow">КЛАССИЧЕСКАЯ ИГРА</span><h1>Крестики-нолики</h1><p>Проверь свою стратегию</p></div>
-      <div class="mark">✕ <i>○</i></div>
+      <div>
+        <span class="eyebrow">КЛАССИЧЕСКАЯ ИГРА</span>
+        <h1>Крестики-нолики</h1>
+        <p>Играй сам, с компьютером или проведи турнир на восемь участников.</p>
+      </div>
+      <div class="mark" aria-hidden="true">✕ <i>○</i></div>
     </header>
-    <section class="panel settings">
-      <div class="setting"><label for="mode">Режим игры</label><select id="mode"><option value="computer">Против компьютера</option><option value="human">Два игрока</option></select></div>
-      <div class="setting" id="difficulty-wrap"><label for="difficulty">Сложность</label><select id="difficulty"><option value="0">Лёгкая</option><option value="1" selected>Средняя</option><option value="2">Сложная</option></select></div>
-      <button id="new-game" class="secondary">Новая игра</button>
+
+    <div class="connection-row">
+      <span id="connection-status" class="connection-status">Подключение…</span>
+      <span class="local-note">Локальная игра · без регистрации</span>
+    </div>
+
+    <nav class="tabs" aria-label="Разделы игры">
+      <button class="tab active" data-tab="game-page" type="button">Обычная игра</button>
+      <button class="tab" data-tab="tournament-page" type="button">Турнирная сетка</button>
+    </nav>
+
+    <section id="game-page">
+      <section class="panel settings">
+        <div class="setting">
+          <label for="mode">Режим игры</label>
+          <select id="mode">
+            <option value="computer">Против компьютера</option>
+            <option value="human">Два игрока</option>
+          </select>
+        </div>
+        <div class="setting" id="difficulty-wrap">
+          <label for="difficulty">Сложность компьютера</label>
+          <select id="difficulty">
+            <option value="0">Лёгкая</option>
+            <option value="1" selected>Средняя</option>
+            <option value="2">Сложная</option>
+          </select>
+        </div>
+        <button id="new-game" class="primary" type="button">Новая игра</button>
+      </section>
+
+      <section class="panel game">
+        <div class="game-heading">
+          <div><span class="eyebrow">ТЕКУЩАЯ ПАРТИЯ</span><strong id="message">Подготовка игры…</strong></div>
+          <span class="turn-chip" id="turn-chip">X ходит первым</span>
+        </div>
+        <div class="board" id="board" aria-label="Игровое поле 3 на 3">
+          <button class="cell" data-cell="0" aria-label="Клетка 1"></button>
+          <button class="cell" data-cell="1" aria-label="Клетка 2"></button>
+          <button class="cell" data-cell="2" aria-label="Клетка 3"></button>
+          <button class="cell" data-cell="3" aria-label="Клетка 4"></button>
+          <button class="cell" data-cell="4" aria-label="Клетка 5"></button>
+          <button class="cell" data-cell="5" aria-label="Клетка 6"></button>
+          <button class="cell" data-cell="6" aria-label="Клетка 7"></button>
+          <button class="cell" data-cell="7" aria-label="Клетка 8"></button>
+          <button class="cell" data-cell="8" aria-label="Клетка 9"></button>
+        </div>
+        <div class="legend"><span><b class="x">✕</b> Игрок X</span><span><b class="o">○</b> Игрок O / компьютер</span></div>
+      </section>
+
+      <section class="panel stats">
+        <div class="stats-title">
+          <div><span class="eyebrow">ВАШ ПРОГРЕСС</span><h2>Статистика</h2></div>
+          <span class="saved">Сохраняется автоматически</span>
+        </div>
+        <div class="stats-grid">
+          <div><strong id="games">0</strong><span>Игр</span></div>
+          <div><strong id="wins">0</strong><span>Побед X</span></div>
+          <div><strong id="draws">0</strong><span>Ничьих</span></div>
+          <div><strong id="losses">0</strong><span>Поражений X</span></div>
+        </div>
+      </section>
     </section>
-    <section class="panel game">
-      <div class="game-heading"><span class="eyebrow">ТЕКУЩАЯ ПАРТИЯ</span><strong id="message">Загрузка игры…</strong></div>
-      <div class="board" id="board">
-        <button class="cell" data-cell="0"></button><button class="cell" data-cell="1"></button><button class="cell" data-cell="2"></button>
-        <button class="cell" data-cell="3"></button><button class="cell" data-cell="4"></button><button class="cell" data-cell="5"></button>
-        <button class="cell" data-cell="6"></button><button class="cell" data-cell="7"></button><button class="cell" data-cell="8"></button>
-      </div>
-      <div class="legend"><span><b class="x">✕</b> Игрок 1</span><span><b class="o">○</b> Игрок 2 / компьютер</span></div>
+
+    <section id="tournament-page" hidden>
+      <section class="panel tournament-intro">
+        <div>
+          <span class="eyebrow">7 МАТЧЕЙ · 3 РАУНДА</span>
+          <h2>Турнир на 8 участников</h2>
+          <p>Заполни участников, выбери формат серии и создай сетку. Победители автоматически переходят дальше.</p>
+        </div>
+      </section>
+
+      <section class="panel tournament-setup">
+        <div class="section-heading">
+          <div><span class="eyebrow">УЧАСТНИКИ</span><h2>Состав турнира</h2></div>
+          <div class="setting target-setting">
+            <label for="series-target">Побед в матче</label>
+            <select id="series-target">
+              <option value="1">До 1 победы</option>
+              <option value="3" selected>До 3 побед</option>
+              <option value="5">До 5 побед</option>
+              <option value="7">До 7 побед</option>
+            </select>
+          </div>
+        </div>
+        <div class="participant-grid" id="participant-grid"></div>
+        <div class="setup-actions">
+          <span class="helper">Человек играет вручную. Компьютер автоматически делает ходы выбранной сложности.</span>
+          <button id="create-tournament" class="primary" type="button">Создать турнир</button>
+        </div>
+      </section>
+
+      <section class="panel bracket-panel" id="bracket-panel" hidden>
+        <div class="section-heading">
+          <div><span class="eyebrow">ПУТЬ К ФИНАЛУ</span><h2>Турнирная сетка</h2></div>
+          <span class="turn-chip" id="bracket-summary">Ожидание первого матча</span>
+        </div>
+        <div class="bracket">
+          <div class="bracket-round">
+            <h3>Четвертьфиналы</h3>
+            <div class="match-list" id="quarterfinals"></div>
+          </div>
+          <div class="bracket-round">
+            <h3>Полуфиналы</h3>
+            <div class="match-list semi-list" id="semifinals"></div>
+          </div>
+          <div class="bracket-round">
+            <h3>Финал</h3>
+            <div class="match-list final-list" id="finals"></div>
+          </div>
+        </div>
+        <div id="champion-banner" class="champion-banner" hidden></div>
+      </section>
+
+      <section class="panel tournament-game" id="tournament-game" hidden>
+        <div class="game-heading">
+          <div><span class="eyebrow">ТЕКУЩИЙ МАТЧ ТУРНИРА</span><strong id="tournament-message">Выбери матч</strong></div>
+          <span class="turn-chip" id="tournament-score">Счёт 0 : 0</span>
+        </div>
+        <div class="match-players" id="match-players"></div>
+        <div class="board" id="tournament-board" aria-label="Игровое поле матча турнира">
+          <button class="cell" data-tournament-cell="0" aria-label="Клетка 1"></button>
+          <button class="cell" data-tournament-cell="1" aria-label="Клетка 2"></button>
+          <button class="cell" data-tournament-cell="2" aria-label="Клетка 3"></button>
+          <button class="cell" data-tournament-cell="3" aria-label="Клетка 4"></button>
+          <button class="cell" data-tournament-cell="4" aria-label="Клетка 5"></button>
+          <button class="cell" data-tournament-cell="5" aria-label="Клетка 6"></button>
+          <button class="cell" data-tournament-cell="6" aria-label="Клетка 7"></button>
+          <button class="cell" data-tournament-cell="7" aria-label="Клетка 8"></button>
+          <button class="cell" data-tournament-cell="8" aria-label="Клетка 9"></button>
+        </div>
+        <div class="tournament-game-footer">
+          <span class="helper">Результат партии учитывается автоматически.</span>
+          <button id="next-tournament-game" class="primary" type="button" hidden>Следующая партия</button>
+        </div>
+      </section>
     </section>
-    <section class="panel stats">
-      <div class="stats-title"><div><span class="eyebrow">ВАШ ПРОГРЕСС</span><h2>Статистика</h2></div><span class="saved">Сохраняется автоматически</span></div>
-      <div class="stats-grid">
-        <div><strong id="games">0</strong><span>Игр</span></div><div><strong id="wins">0</strong><span>Побед X</span></div>
-        <div><strong id="draws">0</strong><span>Ничьих</span></div><div><strong id="losses">0</strong><span>Поражений</span></div>
-      </div>
-    </section>
-    <footer>Лёгкая — случайный ход · Средняя — тактика · Сложная — алгоритм Minimax</footer>
+
+    <footer>Лёгкая — случайный ход · Средняя — тактические правила · Сложная — Minimax</footer>
   </main>
 </body>
 </html>
