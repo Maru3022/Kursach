@@ -223,6 +223,10 @@ void GameController::runTournamentComputerTurn() {
     QTimer::singleShot(220, this, [this]() { runTournamentComputerTurn(); });
 }
 
+void GameController::requestTournamentState() {
+    emitTournamentState();
+}
+
 void GameController::emitTournamentState() {
     QJsonArray players;
     for (const Participant &participant : championship_.players) {
